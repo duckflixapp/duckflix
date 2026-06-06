@@ -1,5 +1,14 @@
 import { beforeEach, describe, expect, mock, test } from 'bun:test';
 
+// Other test files (subtitles.workflow.test.ts, video.processor.test.ts) mock
+// `node:crypto` to return a constant UUID. Those mocks are global to the bun:test
+// process, so without our own override, multiple tasks here would collide on the
+// same id and check()/findPosition() would misreport status.
+let uuidCounter = 0;
+mock.module('node:crypto', () => ({
+    randomUUID: () => `task-handler-test-${++uuidCounter}`,
+}));
+
 mock.module('@shared/services/system.service', () => ({
     systemSettings: {
         get: async () => ({
