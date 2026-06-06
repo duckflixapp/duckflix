@@ -99,7 +99,7 @@ export class TaskHandler {
         const task = { id: id ?? randomUUID(), run: runnable };
         this.taskQueue.add(task);
         this.tasksMap.set(task.id, true);
-        void this.checkQueue();
+        this.checkQueue();
         return task.id;
     }
 
@@ -135,7 +135,7 @@ export class TaskHandler {
         return position >= 0 ? position + 1 : -1;
     }
 
-    private async checkQueue(): Promise<void> {
+    private checkQueue(): void {
         while (this.current.length < this.concurrent && !this.taskQueue.isEmpty) {
             this.process();
         }
