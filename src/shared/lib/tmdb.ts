@@ -54,6 +54,7 @@ export class TMDBClient {
     constructor(options: { baseUrl: string; apiKey: string }) {
         this.api = axios.create({
             baseURL: options?.baseUrl,
+            timeout: 10_000,
             headers: {
                 accept: 'application/json',
                 Authorization: `Bearer ${options.apiKey}`,

@@ -25,6 +25,7 @@ export class OpenSubtitlesClient {
             appVersion = '1.0';
         this.api = axios.create({
             baseURL: options.baseUrl,
+            timeout: 10_000,
             headers: {
                 Accept: 'application/json',
                 'Content-Type': 'application/json',
@@ -110,7 +111,10 @@ export class OpenSubtitlesClient {
             });
         const results = data.data;
         if (further > 0 && data.page < data.total_pages) {
-            const furtherData = await this.getSubtitles({ ...options, page: data.page + 1 }, further - 1).catch(() => []);
+            const furtherData = await this.getSubtitles({ ...options, page: data.page + 1 }, further - 1).catch((err) => {
+                logger.warn({ err, page: data.page + 1 }, 'Failed to fetch additional subtitle page');
+                return [];
+            });
             results.push(...furtherData);
         }
         return results;

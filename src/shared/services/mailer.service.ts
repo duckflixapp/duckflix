@@ -4,7 +4,7 @@ import { transporter } from '@shared/configs/mailer.config';
 export const sendVerificationMail = async (name: string, email: string, token: string) => {
     const verificationUrl = `${env.ORIGIN}/verify-email?token=${token}`;
 
-    transporter.sendMail({
+    await transporter.sendMail({
         from: '"Duckflix" <no-reply@duckflix.fun>',
         to: email,
         subject: 'Confirm your duckflix account',

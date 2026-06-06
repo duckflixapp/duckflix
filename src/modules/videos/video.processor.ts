@@ -12,6 +12,7 @@ import { emitVideoProgress, handleVideoTask, handleProcessingError } from './vid
 import { AppError } from '@shared/errors';
 import { taskRegistry } from '@utils/taskRegistry';
 import { VideoProcessingError } from './video.errors';
+import { logger } from '@shared/configs/logger';
 
 export const createVideoStorageKey = (videoId: string, versionId: string, file: string) => `videos/${videoId}/${versionId}/${file}`;
 
@@ -87,7 +88,9 @@ const processTask = async (task: VideoVersion, originalPath: string, outputPath:
         });
         taskRegistry.register(task.id, job);
         job.addListener('progress', (progress) => {
-            void Promise.resolve(emitVideoProgress(task.videoId, 'processing', progress, task.id)).catch(() => {});
+            Promise.resolve(emitVideoProgress(task.videoId, 'processing', progress, task.id)).catch((err) =>
+                logger.warn({ err, taskId: task.id }, 'Failed to emit video progress')
+            );
         });
 
         const successfull = await job.start();

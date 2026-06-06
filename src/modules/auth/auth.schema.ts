@@ -4,7 +4,7 @@ export const registerSchema = z.object({
     email: z.email().toLowerCase().trim(),
     password: z
         .string()
-        .min(6, 'Password must be at least 6 characters')
+        .min(8, 'Password must be at least 8 characters')
         .max(64, 'Password must be less than 65 characters')
         .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
         .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')

@@ -65,7 +65,10 @@ export class SessionTask {
                     clearTimeout(timeout);
                     resolve();
                 };
-                timeout = setTimeout(() => reject(), 18_000);
+                timeout = setTimeout(() => {
+                    this.notifier.removeListener(`ready_${segment}`, listener);
+                    reject();
+                }, 18_000);
                 this.notifier.once(`ready_${segment}`, listener);
                 return;
             }
@@ -160,6 +163,7 @@ export class SessionTask {
             this.inactivityTimer = null;
         }
         await this.stopReset();
+        this.notifier.removeAllListeners();
         this.onCleanup();
 
         try {
